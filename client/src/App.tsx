@@ -95,7 +95,8 @@ export default function App() {
         <Box key={sectionId}>
           {index > 0 && <OrnamentalDivider />}
           <AnimatedSection sectionBg={index === 0 ? undefined : sectionBg} immediate={index === 0}>
-            <Box id={sectionId} component="section">
+            {/* Keeps headings clear of the sticky nav, allowing for the 24px slide-up animation */}
+            <Box id={sectionId} component="section" sx={{ scrollMarginTop: { xs: "40px", sm: "24px" } }}>
               {sectionId === "introduction" ? (
                 <IntroductionSection />
               ) : sectionId === "resume" ? (
