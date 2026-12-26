@@ -11,3 +11,11 @@ Object.defineProperty(window, 'IntersectionObserver', {
   configurable: true,
   value: mockIntersectionObserver,
 });
+
+// react-pdf needs browser graphics APIs (DOMMatrix, canvas) that jsdom lacks, so
+// PDFs are not rendered in tests.
+vi.mock('react-pdf', () => ({
+  Document: () => null,
+  Page: () => null,
+  pdfjs: { GlobalWorkerOptions: {} },
+}));

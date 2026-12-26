@@ -224,7 +224,7 @@ export default function IntroductionSection() {
                 color: "text.secondary",
               }}
             >
-              "Every student deserves to be seen and valued as an individual with their own story."
+              &quot;Every student deserves to be seen and valued as an individual with their own story.&quot;
             </Typography>
           </Box>
 
@@ -253,7 +253,7 @@ export default function IntroductionSection() {
           <Typography variant="body1" color="text.primary" paragraph>
             I highly value collaboration and consultation with teachers,
             administrators, families, and community stakeholders. Working as a
-            team helps create a more complete understanding of each student's
+            team helps create a more complete understanding of each student&apos;s
             strengths and challenges across settings. Open communication, cultural
             humility, and collaborative planning are essential to promoting
             positive student outcomes. Through these partnerships, I am committed

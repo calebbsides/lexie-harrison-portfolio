@@ -67,7 +67,7 @@ To update the resume PDF, replace `client/public/resume.pdf`.
 
 The site is hosted on [Vercel](https://vercel.com). Build settings live in `vercel.json`.
 
-Pushing to `master` deploys to production automatically, and other branches get preview deployments. To deploy manually with the [Vercel CLI](https://vercel.com/docs/cli):
+Pushing to `master` deploys to production automatically, and other branches get preview deployments. Lint and tests run first, and a failure stops the deploy. To deploy manually with the [Vercel CLI](https://vercel.com/docs/cli):
 
 ```bash
 vercel link        # first time only: link this folder to the Vercel project

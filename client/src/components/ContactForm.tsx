@@ -83,7 +83,7 @@ export default function ContactForm() {
   return (
     <Box component="form" onSubmit={handleSubmit} noValidate sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
       {state.status === 'success' && (
-        <Alert severity="success">Message sent! I'll be in touch soon.</Alert>
+        <Alert severity="success">Message sent! I&apos;ll be in touch soon.</Alert>
       )}
       {state.status === 'error' && (
         <Alert severity="error">
