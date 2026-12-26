@@ -32,6 +32,6 @@ export default [
     },
   },
   {
-    ignores: ['**/dist/**', '**/node_modules/**', 'infra/**'],
+    ignores: ['**/dist/**', '**/node_modules/**'],
   },
 ];

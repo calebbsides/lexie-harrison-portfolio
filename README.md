@@ -1,14 +1,13 @@
 # Alexandra Harrison — School Counseling Portfolio
 
-A professional school counseling portfolio built as a static single-page application (SPA). Deployed to AWS S3 + CloudFront via GitHub Actions. 
+A professional school counseling portfolio built as a static single-page application (SPA). Hosted on Vercel.
 
-Deployed URL: https://duvayfl1fh3lr.cloudfront.net
+Deployed URL: https://lexie-harrison-portfolio.vercel.app
 
 ## Tech Stack
 
 - **Frontend** — Vite + React + TypeScript + Material UI
-- **Infrastructure** — AWS S3 + CloudFront (Terraform)
-- **CI/CD** — GitHub Actions (OIDC authentication, no long-lived secrets)
+- **Hosting** — Vercel
 - **Contact Form** — Formspree (no backend required)
 
 ## Project Structure
@@ -24,15 +23,7 @@ Deployed URL: https://duvayfl1fh3lr.cloudfront.net
 │   │   ├── main.tsx
 │   │   └── theme.ts      # Custom MUI theme (colors, typography)
 │   └── package.json
-├── infra/                # Terraform — S3 + CloudFront + IAM
-│   ├── main.tf
-│   ├── variables.tf
-│   ├── outputs.tf
-│   ├── iam.tf
-│   └── terraform.tfvars  # Your variable values (not committed if sensitive)
-└── .github/
-    └── workflows/
-        └── deploy.yml    # CI/CD pipeline
+└── vercel.json           # Vercel build and routing config
 ```
 
 ## Local Development
@@ -74,50 +65,14 @@ To update the resume PDF, replace `client/public/resume.pdf`.
 
 ## Deployment
 
-### First-time setup
+The site is hosted on [Vercel](https://vercel.com). Build settings live in `vercel.json`.
 
-**1. Provision AWS infrastructure**
-
-```bash
-cd infra
-terraform init
-terraform apply
-```
-
-After apply, note the outputs:
-```bash
-terraform output
-```
-
-**2. Add GitHub secrets**
-
-Go to `Settings → Secrets → Actions` in your GitHub repo and add:
-
-| Secret | Value |
-|---|---|
-| `AWS_ROLE_ARN` | `github_actions_role_arn` from terraform output |
-| `S3_BUCKET_NAME` | `s3_bucket_name` from terraform output |
-| `CLOUDFRONT_DISTRIBUTION_ID` | `cloudfront_distribution_id` from terraform output |
-
-**3. Push to main**
+Pushing to `master` deploys to production automatically, and other branches get preview deployments. To deploy manually with the [Vercel CLI](https://vercel.com/docs/cli):
 
 ```bash
-git push origin main
-```
-
-The GitHub Actions workflow builds the app and deploys it to S3 + CloudFront automatically. Your site will be live at the URL shown in `terraform output website_url`.
-
-### Subsequent deploys
-
-Just push to `main` — the workflow handles everything.
-
-## Custom Domain (optional)
-
-Set these in `infra/terraform.tfvars` and re-run `terraform apply`:
-
-```hcl
-custom_domain   = "portfolio.yourdomain.com"
-route53_zone_id = "Z1234567890ABC"
+vercel link        # first time only: link this folder to the Vercel project
+vercel             # preview deployment
+vercel --prod      # production deployment
 ```
 
 ## Theme Customization

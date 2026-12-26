@@ -3,7 +3,5 @@ node_modules/
 .vscode/
 dist/
 client/dist/
-*.tfstate
-*.tfstate.backup
-.terraform/
-.terraform.lock.hcl
+.vercel
+.env*
